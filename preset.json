@@ -1,0 +1,3261 @@
+{
+  "preset_info": {
+    "archive": "",
+    "author": "M",
+    "description": "",
+    "email": "michael.pc168@gmail.com",
+    "features": "LOCATION DOWNLOAD",
+    "pflags": 0,
+    "hash": null,
+    "height": 1560,
+    "id": "dc2e9118-be5d-44cc-9681-08eeda2b9285",
+    "locked": false,
+    "release": 382621115,
+    "ts": 1797026536563,
+    "title": "Dashboard",
+    "version": 17,
+    "width": 720,
+    "xscreens": 0,
+    "yscreens": 0
+  },
+  "preset_root": {
+    "internal_type": "RootLayerModule",
+    "background_color": "#FF000000",
+    "globals_list": {
+      "hemisphe": {
+        "index": 1,
+        "type": "LIST",
+        "title": "Hemisphe",
+        "value": "South",
+        "entries": "North,South"
+      },
+      "size": {
+        "index": 2,
+        "type": "NUMBER",
+        "title": "size",
+        "value": 500.0,
+        "min": 100,
+        "max": 720
+      },
+      "mlightl": {
+        "index": 3,
+        "type": "COLOR",
+        "title": "MLightL",
+        "description": "Light part of Moonlight ",
+        "value": "#FFD5F0FF"
+      },
+      "mlightd": {
+        "index": 4,
+        "type": "COLOR",
+        "title": "MLightD",
+        "description": "Dark part of Moonlight ",
+        "value": "#FFA5CDE2"
+      },
+      "mdarkl": {
+        "index": 5,
+        "type": "COLOR",
+        "title": "MDarkL",
+        "description": "Light part of Moondark",
+        "value": "#FF7B8C95"
+      },
+      "mdarkd": {
+        "index": 6,
+        "type": "COLOR",
+        "title": "MDarkD",
+        "description": "Dark part of MoonDark",
+        "value": "#FF65818E"
+      },
+      "mode": {
+        "index": 7,
+        "type": "LIST",
+        "title": "Mode",
+        "value": "now",
+        "entries": "now,future,past"
+      },
+      "offset": {
+        "index": 8,
+        "type": "NUMBER",
+        "title": "Offset",
+        "value": 0.0,
+        "min": 0,
+        "max": 60
+      },
+      "moonphas": {
+        "index": 9,
+        "type": "TEXT",
+        "title": "MoonPhas",
+        "value": "$ai(mphasec,if(gv(mode)=\"now\",\"a0d\",if(gv(mode)=\"future\",\"a\"+gv(offset)+\"d\",\"r\"+gv(offset)+\"d\")))$"
+      },
+      "moonillu": {
+        "index": 10,
+        "type": "NUMBER",
+        "title": "MoonIllu",
+        "global_formula": "$ai(mill,if(gv(mode)=\"now\",\"a0d\",if(gv(mode)=\"future\",\"a\"+gv(offset)+\"d\",\"r\"+gv(offset)+\"d\")))$",
+        "value": "3.0",
+        "min": 0,
+        "max": 100,
+        "toggles": 11
+      }
+    },
+    "viewgroup_items": [
+      {
+        "internal_type": "OverlapLayerModule",
+        "internal_title": "Moondark",
+        "position_offset_y": 80.0,
+        "viewgroup_items": [
+          {
+            "internal_type": "ShapeModule",
+            "internal_toggles": {
+              "shape_width": 100,
+              "paint_color": 100
+            },
+            "internal_formulas": {
+              "shape_width": "$gv(size)$",
+              "paint_color": "$gv(mdarkd)$"
+            },
+            "shape_type": "CIRCLE",
+            "paint_color": "#FFFF0000",
+            "internal_globals": {
+              "paint_color": "mdarkd",
+              "shape_width": "size"
+            }
+          },
+          {
+            "internal_type": "BitmapModule",
+            "internal_toggles": {
+              "bitmap_width": 10,
+              "bitmap_filter_color": 100
+            },
+            "internal_formulas": {
+              "bitmap_width": "$gv(size)$",
+              "bitmap_filter_color": "$gv(mdarkl)$"
+            },
+            "internal_globals": {
+              "bitmap_filter_color": "mdarkl"
+            },
+            "bitmap_mode": "VECTOR",
+            "bitmap_svg": "kfile://org.kustom.provider/bitmaps/IMG542da4a105bdffa739859e9ca8ce45",
+            "bitmap_filter": "COLORIZE"
+          }
+        ]
+      },
+      {
+        "internal_type": "ShapeModule",
+        "internal_toggles": {
+          "shape_width": 100,
+          "paint_color": 0,
+          "shape_height": 100
+        },
+        "internal_formulas": {
+          "shape_width": "$gv(size)$"
+        },
+        "shape_type": "PATH",
+        "internal_globals": {
+          "paint_color": "mlightd",
+          "shape_width": "size",
+          "shape_height": "size"
+        },
+        "shape_width": 100.0,
+        "shape_height": 200.0,
+        "shape_path": "M 0,0 m $gv(size)/2$,0 a $gv(size)/2$,$gv(size)/2$ 0,0,$if((gv(MoonPhas)=\"NEW\")|(gv(MoonPhas)=\"WAXING_CRESCENT\")|(gv(MoonPhas)=\"FIRST_QUARTER\")|(gv(MoonPhas)=\"WAXING_GIBBOUS\"),0,1)$ 0,$gv(size)$ a $(gv(size)/2)*(if((gv(MoonPhas)=\"NEW\")|(gv(MoonPhas)=\"WAXING_CRESCENT\")|(gv(MoonPhas)=\"THIRD_QUARTER, \")|(gv(MoonPhas)=\"WANING_CRESCENT\"),(50-gv(MoonIllu))/50,(gv(MoonIllu)-50)/50))$,$gv(size)/2$ 0,$if((gv(MoonPhas)=\"NEW\")|(gv(MoonPhas)=\"WAXING_CRESCENT\")|(gv(MoonPhas)=\"FIRST_QUARTER\")|(gv(MoonPhas)=\"WAXING_GIBBOUS\"),1,0)$,$if((gv(MoonPhas)=\"NEW\")|(gv(MoonPhas)=\"WAXING_CRESCENT\")|(gv(MoonPhas)=\"FULL\")|(gv(MoonPhas)=\"WANING_GIBBOUS\"),1,0)$ 0,$-gv(size)$ Z",
+        "fx_mask": "CLIP_NEXT",
+        "position_anchor": "TOPLEFT",
+        "position_offset_x": 110.0,
+        "position_offset_y": 80.0
+      },
+      {
+        "internal_type": "OverlapLayerModule",
+        "internal_title": "Moonlight",
+        "position_offset_y": 80.0,
+        "viewgroup_items": [
+          {
+            "internal_type": "ShapeModule",
+            "internal_toggles": {
+              "shape_width": 100,
+              "paint_color": 100
+            },
+            "internal_globals": {
+              "shape_width": "size",
+              "paint_color": "mlightd"
+            },
+            "shape_type": "CIRCLE"
+          },
+          {
+            "internal_type": "BitmapModule",
+            "internal_toggles": {
+              "bitmap_width": 100,
+              "bitmap_filter_color": 100
+            },
+            "internal_globals": {
+              "bitmap_width": "size",
+              "bitmap_filter_color": "mlightl"
+            },
+            "bitmap_mode": "VECTOR",
+            "bitmap_svg": "kfile://org.kustom.provider/bitmaps/IMG542da4a105bdffa739859e9ca8ce45",
+            "bitmap_filter": "COLORIZE"
+          }
+        ]
+      },
+      {
+        "internal_type": "KomponentModule",
+        "internal_title": "24H",
+        "internal_author_email": "michael.pc168@gmail.com",
+        "internal_author_name": "M",
+        "position_anchor": "TOPLEFT",
+        "globals_list": {
+          "size": {
+            "index": 2,
+            "type": "NUMBER",
+            "title": "size",
+            "min": 0,
+            "max": 1440,
+            "value": 400.0
+          },
+          "fg1": {
+            "index": 3,
+            "type": "COLOR",
+            "title": "FG1",
+            "value": "#FFFFEA8E"
+          },
+          "fg2": {
+            "index": 4,
+            "type": "COLOR",
+            "title": "FG2",
+            "value": "#FFAEAEAE"
+          },
+          "fg3": {
+            "index": 5,
+            "type": "COLOR",
+            "title": "FG3",
+            "value": "#FF00FF00"
+          },
+          "bg1": {
+            "index": 7,
+            "type": "COLOR",
+            "title": "BG1",
+            "value": "#FF000000"
+          },
+          "bg2": {
+            "index": 8,
+            "type": "COLOR",
+            "title": "BG2",
+            "value": "#FF494949"
+          },
+          "bg3": {
+            "index": 9,
+            "type": "COLOR",
+            "title": "BG3",
+            "value": "#FFA3A3A3"
+          },
+          "mrise": {
+            "index": 15,
+            "type": "TEXT",
+            "title": "MRise",
+            "value": "$if(gv(tomorrow),if(ai(moonrise,a1d)>ai(moonset,a1d),if(df(S,a1d)<df(S,ai(moonset,a1d)),df(S,ai(moonrise)),df(S,ai(moonrise,a1d))),df(S,ai(moonrise,a1d))),if(ai(moonrise)>ai(moonset),if(df(S)<df(S,ai(moonset)),df(S,ai(moonrise,r1d)),df(S,ai(moonrise))),df(S,ai(moonrise))))$",
+            "toggles": 1
+          },
+          "mset": {
+            "index": 16,
+            "type": "TEXT",
+            "title": "MSet",
+            "value": "$if(gv(tomorrow),if(ai(moonrise,a1d)>ai(moonset,a1d),if(df(S,a1d)<df(S,ai(moonset,a1d)),df(S,ai(moonset,a1d)),df(S,ai(moonset,a2d))),df(S,ai(moonset,a1d))),if(ai(moonrise)>ai(moonset),if(df(S)<df(S,ai(moonset)),df(S,ai(moonset)),df(S,ai(moonset,a1d))),df(S,ai(moonset))))$",
+            "toggles": 1
+          },
+          "tomorrow": {
+            "index": 14,
+            "type": "SWITCH",
+            "title": "Tomorrow",
+            "value": 0
+          },
+          "srise": {
+            "index": 17,
+            "type": "TEXT",
+            "title": "SRise",
+            "value": "$if(gv(tomorrow),df(S,ai(sunrise,a1d)),df(S,ai(sunrise)))$",
+            "toggles": 1
+          },
+          "sset": {
+            "index": 18,
+            "type": "TEXT",
+            "title": "SSet",
+            "value": "$if(gv(tomorrow),df(S,ai(sunset,a1d)),df(S,ai(sunset)))$",
+            "toggles": 1
+          },
+          "asrise": {
+            "index": 19,
+            "type": "TEXT",
+            "title": "ASRise",
+            "value": "$if(gv(tomorrow),df(S,ai(asunrise,a1d)),df(S,ai(asunrise)))$",
+            "toggles": 1
+          },
+          "asset": {
+            "index": 20,
+            "type": "TEXT",
+            "title": "ASSet",
+            "value": "$if(gv(tomorrow),df(S,ai(asunset,a1d)),df(S,ai(asunset)))$",
+            "toggles": 1
+          },
+          "fg4": {
+            "index": 6,
+            "type": "COLOR",
+            "title": "FG4",
+            "value": "#FFE5E5E5"
+          },
+          "bg4": {
+            "index": 10,
+            "type": "COLOR",
+            "title": "BG4",
+            "value": "#FFFFFFFF"
+          },
+          "cmoonl": {
+            "index": 11,
+            "type": "COLOR",
+            "title": "CMoonL",
+            "value": "#FFECE7A7"
+          },
+          "cmoond": {
+            "index": 12,
+            "type": "COLOR",
+            "title": "CMoonD",
+            "value": "#FF827C5F"
+          },
+          "csun": {
+            "index": 13,
+            "type": "COLOR",
+            "title": "CSun",
+            "value": "#FFFFFF00"
+          },
+          "mill": {
+            "index": 21,
+            "type": "TEXT",
+            "title": "MIll",
+            "value": "$ai(mill,if(gv(mode)=\"now\",\"a0d\",if(gv(mode)=\"future\",\"a\"+gv(offset)+\"d\",\"r\"+gv(offset)+\"d\")))$",
+            "toggles": 1
+          }
+        },
+        "position_offset_y": 600.0,
+        "viewgroup_items": [
+          {
+            "internal_type": "ShapeModule",
+            "internal_title": "Background",
+            "internal_toggles": {
+              "shape_width": 100,
+              "paint_color": 100
+            },
+            "internal_globals": {
+              "shape_width": "size",
+              "paint_color": "bg1"
+            },
+            "shape_type": "CIRCLE"
+          },
+          {
+            "internal_type": "OverlapLayerModule",
+            "internal_title": "Rim",
+            "viewgroup_items": [
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "TimeMarkers",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ProgressModule",
+                    "internal_title": "HourMarkers",
+                    "internal_toggles": {
+                      "color_fgcolor": 100,
+                      "color_bgcolor": 100,
+                      "progress_rotate_mode": 0,
+                      "progress_rotate_offset": 10,
+                      "style_size": 10,
+                      "style_height": 10
+                    },
+                    "internal_formulas": {
+                      "progress_rotate_mode": "15",
+                      "progress_rotate_offset": "$15/2$",
+                      "style_size": "$gv(size)-gv(size)/50$",
+                      "style_height": "$gv(size)/50$"
+                    },
+                    "internal_globals": {
+                      "color_fgcolor": "fg1",
+                      "color_bgcolor": "fg1"
+                    },
+                    "progress_progress": "H24",
+                    "progress_mode": "SPLIT",
+                    "progress_rotate_mode": "MANUAL",
+                    "style_style": "CIRCLE",
+                    "style_width": 10.0,
+                    "style_height": 10.0
+                  },
+                  {
+                    "internal_type": "ProgressModule",
+                    "internal_title": "HalfHourMarkers",
+                    "internal_toggles": {
+                      "color_fgcolor": 100,
+                      "color_bgcolor": 100,
+                      "progress_rotate_mode": 0,
+                      "progress_rotate_offset": 10,
+                      "style_size": 10,
+                      "style_height": 10
+                    },
+                    "internal_formulas": {
+                      "progress_rotate_mode": "15",
+                      "progress_rotate_offset": "$0$",
+                      "style_size": "$gv(size)-gv(size)/25$",
+                      "style_height": "$gv(size)/25$"
+                    },
+                    "internal_globals": {
+                      "color_fgcolor": "fg1",
+                      "color_bgcolor": "fg1"
+                    },
+                    "progress_progress": "H24",
+                    "progress_mode": "SPLIT",
+                    "progress_rotate_mode": "MANUAL",
+                    "style_style": "CIRCLE",
+                    "style_width": 5.0
+                  },
+                  {
+                    "internal_type": "OverlapLayerModule",
+                    "internal_title": "QuarterHourMarkers",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "ProgressModule",
+                        "internal_title": "FirstQuarterHourMarkers",
+                        "internal_toggles": {
+                          "color_fgcolor": 100,
+                          "color_bgcolor": 100,
+                          "progress_rotate_mode": 0,
+                          "progress_rotate_offset": 10,
+                          "style_size": 10,
+                          "style_height": 10
+                        },
+                        "internal_formulas": {
+                          "progress_rotate_mode": "15",
+                          "progress_rotate_offset": "$15/4*3$",
+                          "style_size": "$gv(size)-gv(size)/100*3$",
+                          "style_height": "$gv(size)/100*3$"
+                        },
+                        "internal_globals": {
+                          "color_fgcolor": "fg1",
+                          "color_bgcolor": "fg1"
+                        },
+                        "progress_progress": "H24",
+                        "progress_mode": "SPLIT",
+                        "progress_rotate_mode": "MANUAL",
+                        "style_style": "CIRCLE",
+                        "style_width": 2.0,
+                        "style_height": 15.0
+                      },
+                      {
+                        "internal_type": "ProgressModule",
+                        "internal_title": "LastQuarterHourMarkers",
+                        "internal_toggles": {
+                          "color_fgcolor": 100,
+                          "color_bgcolor": 100,
+                          "progress_rotate_mode": 0,
+                          "progress_rotate_offset": 10,
+                          "style_size": 10
+                        },
+                        "internal_formulas": {
+                          "progress_rotate_mode": "15",
+                          "progress_rotate_offset": "$15/4$",
+                          "style_size": "$gv(size)-15$"
+                        },
+                        "internal_globals": {
+                          "color_fgcolor": "fg1",
+                          "color_bgcolor": "fg1"
+                        },
+                        "progress_progress": "H24",
+                        "progress_mode": "SPLIT",
+                        "progress_rotate_mode": "MANUAL",
+                        "style_style": "CIRCLE",
+                        "style_width": 2.0,
+                        "style_height": 15.0
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "SeriesModule",
+                "internal_title": "Numbers",
+                "internal_toggles": {
+                  "style_size": 10,
+                  "style_tsize": 10,
+                  "color_fgcolor": 100,
+                  "color_bgcolor": 100
+                },
+                "internal_formulas": {
+                  "style_size": "$gv(size)-gv(size)/25*3$",
+                  "style_tsize": "$gv(size)/25$"
+                },
+                "internal_globals": {
+                  "style_size": "size",
+                  "color_fgcolor": "fg2",
+                  "color_bgcolor": "fg2"
+                },
+                "series_series": "CUSTOM",
+                "series_formula": "$index$",
+                "series_current": "$24$",
+                "series_count": 24.0,
+                "series_filter": [],
+                "style_style": "CIRCLE",
+                "style_mode": "FIXED_SIZE",
+                "style_tsize": 20.0
+              },
+              {
+                "internal_type": "ProgressModule",
+                "internal_toggles": {
+                  "style_size": 10,
+                  "color_fgcolor": 100,
+                  "style_height": 10,
+                  "progress_level": 10
+                },
+                "internal_formulas": {
+                  "style_size": "$gv(size)-gv(size)/100$",
+                  "style_height": "$gv(size)/100$",
+                  "progress_level": "$60*df(h)+df(mm)$"
+                },
+                "internal_globals": {
+                  "style_size": "size",
+                  "color_fgcolor": "fg1"
+                },
+                "progress_progress": "CUSTOM",
+                "color_bgcolor": "#00000000",
+                "style_style": "CIRCLE",
+                "style_height": 5.0,
+                "progress_max": 1440.0,
+                "progress_count": 1440.0
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "HourHand",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\")+df(\"m\"))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/2$",
+                      "position_padding_bottom": "$gv(size)/2$"
+                    },
+                    "internal_globals": {
+                      "paint_color": "bg3"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "position_padding_left": 2.0
+                  }
+                ]
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "Hour",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(h)+df(mm))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "position_padding_right": 10,
+                      "shape_width": 10,
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_right": "$gv(size)/100*3-4$",
+                      "shape_width": "$gv(size)/100*3$",
+                      "shape_height": "$gv(size)/100*3$",
+                      "position_padding_bottom": "$gv(size)-gv(size)/100*3$"
+                    },
+                    "internal_globals": {
+                      "paint_color": "fg1"
+                    },
+                    "shape_type": "RTRIANGLE",
+                    "shape_rotate_mode": "DEG90",
+                    "position_padding_right": 20.0,
+                    "position_padding_bottom": 475.0
+                  }
+                ]
+              },
+              {
+                "internal_type": "ShapeModule",
+                "internal_title": "Border",
+                "internal_toggles": {
+                  "shape_width": 100,
+                  "paint_stroke": 10,
+                  "paint_color": 100
+                },
+                "internal_formulas": {
+                  "paint_stroke": "$gv(size)/200$"
+                },
+                "internal_globals": {
+                  "shape_width": "size",
+                  "paint_color": "fg1"
+                },
+                "shape_type": "CIRCLE",
+                "paint_style": "STROKE"
+              }
+            ]
+          },
+          {
+            "internal_type": "OverlapLayerModule",
+            "internal_title": "Sun Ring",
+            "viewgroup_items": [
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "Sun",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(h)+df(mm))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "position_padding_right": 0,
+                      "shape_width": 10,
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_right": "$gv(size)/100*3-4$",
+                      "shape_width": "$gv(size)/100*12$",
+                      "shape_height": "$gv(size)/100*3$",
+                      "position_padding_bottom": "$gv(size)/3*2$"
+                    },
+                    "internal_globals": {
+                      "paint_color": "csun"
+                    },
+                    "shape_type": "CIRCLE",
+                    "shape_rotate_mode": "DEG90",
+                    "position_padding_bottom": 475.0
+                  }
+                ]
+              },
+              {
+                "internal_type": "ShapeModule",
+                "internal_toggles": {
+                  "paint_color": 100,
+                  "shape_height": 10,
+                  "shape_angle": 10,
+                  "shape_width": 10,
+                  "shape_rotate_mode": 0,
+                  "shape_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "shape_height": "$gv(size)/6$",
+                  "shape_angle": "$360*(1+(60*df(\"h\", gv(srise))+df(\"m\", gv(srise))-(60*df(\"h\", gv(sset))+df(\"m\", gv(sset))))/1440)$",
+                  "shape_width": "$gv(size)/6*5$",
+                  "shape_rotate_offset": "$(360*(60*df(\"h\", ai(sunset))+df(\"m\", ai(sunset)))/1440)$"
+                },
+                "internal_globals": {
+                  "paint_color": "bg2",
+                  "shape_width": "size"
+                },
+                "shape_type": "SLICE",
+                "shape_width": 420.0,
+                "shape_height": 40.0,
+                "shape_angle": 178,
+                "internal_title": "Night",
+                "shape_rotate_mode": "MANUAL"
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "HourHand",
+                "internal_toggles": {
+                  "config_rotate_offset": 10,
+                  "config_visible": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\")+df(\"m\"))/1440$",
+                  "config_visible": "$if(gv(sset)<df(S)|df(S)<gv(srise),Always,Never)$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3*2$"
+                    },
+                    "internal_globals": {
+                      "paint_color": "bg3"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "position_padding_left": 2.0
+                  }
+                ]
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "Sunrise",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\", gv(srise))+df(\"m\", gv(srise)))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3*2$"
+                    },
+                    "internal_globals": {
+                      "paint_color": "fg1"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0
+                  },
+                  {
+                    "internal_type": "TextModule",
+                    "internal_toggles": {
+                      "position_padding_bottom": 10,
+                      "text_size": 10,
+                      "position_padding_right": 0,
+                      "position_padding_left": 10,
+                      "text_rotate_mode": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_bottom": "$gv(size)/3*2$",
+                      "text_size": "$gv(size)/25$",
+                      "position_padding_right": "$gv(size)/20$",
+                      "position_padding_left": "$gv(size)/20$",
+                      "text_rotate_mode": "$if(360*(60*df(\"h\", gv(srise))+df(\"m\", gv(srise)))/1440<180,DEG270,DEG90)$"
+                    },
+                    "text_expression": "$df(\"hh:mm\", gv(srise))$",
+                    "text_rotate_mode": "DEG270",
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg4"
+                    }
+                  }
+                ]
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "Sunset",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\", gv(sset))+df(\"m\", gv(sset)))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3*2$"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg1"
+                    }
+                  },
+                  {
+                    "internal_type": "TextModule",
+                    "internal_toggles": {
+                      "position_padding_bottom": 10,
+                      "text_size": 10,
+                      "position_padding_right": 0,
+                      "position_padding_left": 10,
+                      "text_rotate_mode": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_bottom": "$gv(size)/3*2$",
+                      "text_size": "$gv(size)/25$",
+                      "position_padding_right": "$gv(size)/20$",
+                      "position_padding_left": "$gv(size)/20$",
+                      "text_rotate_mode": "$if(360*(60*df(\"h\", gv(sset))+df(\"m\", gv(sset)))/1440<180,DEG270,DEG90)$"
+                    },
+                    "text_rotate_mode": "DEG90",
+                    "position_padding_bottom": 325.0,
+                    "text_expression": "$df(\"hh:mm\", gv(sset))$",
+                    "internal_globals": {
+                      "paint_color": "fg4"
+                    }
+                  }
+                ]
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "AstroSunrise",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\", gv(asrise))+df(\"m\", gv(asrise)))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3*2$"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg1"
+                    }
+                  },
+                  {
+                    "internal_type": "TextModule",
+                    "internal_toggles": {
+                      "position_padding_bottom": 10,
+                      "text_size": 10,
+                      "position_padding_right": 0,
+                      "position_padding_left": 10,
+                      "text_rotate_mode": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_bottom": "$gv(size)/3*2$",
+                      "text_size": "$gv(size)/25$",
+                      "position_padding_right": "$gv(size)/20$",
+                      "position_padding_left": "$gv(size)/20$",
+                      "text_rotate_mode": "$if(360*(60*df(\"h\", gv(asrise))+df(\"m\", gv(asrise)))/1440<180,DEG270,DEG90)$"
+                    },
+                    "text_rotate_mode": "DEG270",
+                    "position_padding_bottom": 325.0,
+                    "text_expression": "$df(\"hh:mm\", gv(asrise))$",
+                    "internal_globals": {
+                      "paint_color": "fg4"
+                    }
+                  }
+                ]
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "AstroSunset",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\", gv(asset))+df(\"m\", gv(asset)))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3*2$"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg1"
+                    }
+                  },
+                  {
+                    "internal_type": "TextModule",
+                    "internal_toggles": {
+                      "position_padding_bottom": 10,
+                      "text_size": 10,
+                      "position_padding_right": 0,
+                      "position_padding_left": 10,
+                      "text_rotate_mode": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_bottom": "$gv(size)/3*2$",
+                      "text_size": "$gv(size)/25$",
+                      "position_padding_right": "$gv(size)/20$",
+                      "position_padding_left": "$gv(size)/20$",
+                      "text_rotate_mode": "$if(360*(60*df(\"h\", gv(asset))+df(\"m\", gv(asset)))/1440<180,DEG270,DEG90)$"
+                    },
+                    "text_rotate_mode": "DEG90",
+                    "position_padding_bottom": 325.0,
+                    "text_expression": "$df(\"hh:mm\", gv(asset))$",
+                    "internal_globals": {
+                      "paint_color": "fg4"
+                    }
+                  }
+                ]
+              },
+              {
+                "internal_type": "ShapeModule",
+                "internal_toggles": {
+                  "shape_width": 10,
+                  "paint_stroke": 10,
+                  "paint_color": 100
+                },
+                "internal_formulas": {
+                  "paint_stroke": "$gv(size)/200$",
+                  "shape_width": "$gv(size)*5/6$"
+                },
+                "internal_globals": {
+                  "shape_width": "size",
+                  "paint_color": "fg1"
+                },
+                "shape_type": "CIRCLE",
+                "paint_style": "STROKE",
+                "internal_title": "Outer"
+              }
+            ]
+          },
+          {
+            "internal_type": "OverlapLayerModule",
+            "internal_title": "Moon Ring",
+            "viewgroup_items": [
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "Moon",
+                "internal_toggles": {
+                  "config_rotate_offset": 10,
+                  "position_padding_bottom": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(h)+df(mm))/1440$",
+                  "position_padding_bottom": "$gv(size)/3$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "OverlapLayerModule",
+                    "internal_title": "Add Offset",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "OverlapLayerModule",
+                        "internal_title": "Stack",
+                        "internal_toggles": {
+                          "config_rotate_offset": 10
+                        },
+                        "internal_formulas": {
+                          "config_rotate_offset": "$360-360*(60*df(h)+df(mm))/1440$"
+                        },
+                        "config_rotate_mode": "MANUAL",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "ShapeModule",
+                            "internal_toggles": {
+                              "position_padding_right": 0,
+                              "shape_width": 10,
+                              "shape_height": 10,
+                              "position_padding_bottom": 0,
+                              "paint_color": 100
+                            },
+                            "internal_formulas": {
+                              "position_padding_right": "$gv(size)/100*3-4$",
+                              "shape_width": "$gv(size)/100*9$",
+                              "shape_height": "$gv(size)/100*3$",
+                              "position_padding_bottom": "$gv(size)/3$"
+                            },
+                            "internal_globals": {
+                              "paint_color": "cmoond"
+                            },
+                            "shape_type": "CIRCLE",
+                            "shape_rotate_mode": "DEG90"
+                          },
+                          {
+                            "internal_type": "ShapeModule",
+                            "internal_toggles": {
+                              "position_padding_right": 0,
+                              "shape_width": 10,
+                              "shape_height": 10,
+                              "position_padding_bottom": 0,
+                              "paint_color": 100,
+                              "shape_angle": 0,
+                              "shape_rotate_mode": 10
+                            },
+                            "internal_formulas": {
+                              "position_padding_right": "$gv(size)/100*3-4$",
+                              "shape_width": "$gv(size)/100*9$",
+                              "shape_height": "$gv(size)/100*9$",
+                              "position_padding_bottom": "$gv(size)/3$",
+                              "shape_angle": "$if(ai(mphasec)=\"NEW\"|ai(mphasec)~=\"WAXING\"|ai(mphasec)=\"FIRST_QUARTER\",0,180)$",
+                              "shape_rotate_mode": "$if(ai(mphasec)=\"NEW\"|ai(mphasec)~=\"WAXING\"|ai(mphasec)=\"FIRST_QUARTER\",DEG180,NONE)$"
+                            },
+                            "internal_globals": {
+                              "paint_color": "cmoonl"
+                            },
+                            "shape_type": "SLICE",
+                            "shape_corners": 360,
+                            "shape_angle": 180.0
+                          },
+                          {
+                            "internal_type": "ShapeModule",
+                            "internal_toggles": {
+                              "position_padding_right": 0,
+                              "shape_width": 10,
+                              "shape_height": 10,
+                              "position_padding_bottom": 0,
+                              "paint_color": 10
+                            },
+                            "internal_formulas": {
+                              "position_padding_right": "$gv(size)/100*3-4$",
+                              "shape_width": "$gv(size)/100*9$",
+                              "shape_height": "$(gv(size)/100*9)*(if(ai(mphasec)=\"FIRST_QUARTER\"|ai(mphasec)~=\"GIBBOUS\"|ai(mphasec)=\"FULL\",gv(mill)/100,1-gv(mill)/100))$",
+                              "position_padding_bottom": "$gv(size)/3$",
+                              "paint_color": "$if(ai(mphasec)=\"NEW\"|ai(mphasec)~=\"CRESCENT\"|ai(mphasec)=\"THIRD_QUARTER\",gv(cmoond),gv(cmoonl))$"
+                            },
+                            "internal_globals": {
+                              "paint_color": "cmoonl"
+                            },
+                            "shape_type": "OVAL",
+                            "shape_rotate_mode": "DEG90",
+                            "shape_corners": 360,
+                            "shape_height": 2.0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "ShapeModule",
+                "internal_toggles": {
+                  "paint_color": 100,
+                  "shape_height": 10,
+                  "shape_angle": 10,
+                  "shape_width": 10,
+                  "shape_rotate_mode": 0,
+                  "shape_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "shape_height": "$gv(size)/6$",
+                  "shape_angle": "$360*(1+(60*df(\"h\", gv(mrise))+df(\"m\", gv(mrise))-(60*df(\"h\", gv(mset))+df(\"m\", gv(mset))))/1440)$",
+                  "shape_width": "$gv(size)/2$",
+                  "shape_rotate_offset": "$(360*(60*df(\"h\", gv(mset))+df(\"m\", gv(mset)))/1440)$"
+                },
+                "internal_globals": {
+                  "paint_color": "bg2",
+                  "shape_width": "size"
+                },
+                "shape_type": "SLICE",
+                "shape_width": 420.0,
+                "shape_height": 40.0,
+                "shape_angle": 178,
+                "internal_title": "MoonNight",
+                "shape_rotate_mode": "MANUAL"
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "HourHand",
+                "internal_toggles": {
+                  "config_rotate_offset": 10,
+                  "config_visible": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\")+df(\"m\"))/1440$",
+                  "config_visible": "$if(gv(mset)<df(S)|df(S)<gv(mrise),Always,Never)$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3$"
+                    },
+                    "internal_globals": {
+                      "paint_color": "bg3"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "position_padding_left": 2.0
+                  }
+                ]
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "Moonrise",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\", gv(mrise))+df(\"m\", gv(mrise)))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3$"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg1"
+                    }
+                  },
+                  {
+                    "internal_type": "TextModule",
+                    "internal_toggles": {
+                      "position_padding_bottom": 10,
+                      "text_size": 10,
+                      "position_padding_right": 0,
+                      "position_padding_left": 10,
+                      "text_rotate_mode": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_bottom": "$gv(size)/3$",
+                      "text_size": "$gv(size)/25$",
+                      "position_padding_right": "$gv(size)/20$",
+                      "position_padding_left": "$gv(size)/20$",
+                      "text_rotate_mode": "$if(360*(60*df(\"h\", ai(moonrise))+df(\"m\", ai(moonrise)))/1440<180,DEG270,DEG90)$"
+                    },
+                    "text_expression": "$df(\"hh:mm\", gv(mrise))$",
+                    "text_rotate_mode": "DEG270",
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg4"
+                    }
+                  }
+                ]
+              },
+              {
+                "internal_type": "OverlapLayerModule",
+                "internal_title": "Moonset",
+                "internal_toggles": {
+                  "config_rotate_offset": 10
+                },
+                "internal_formulas": {
+                  "config_rotate_offset": "$360*(60*df(\"h\", gv(mset))+df(\"m\", gv(mset)))/1440$"
+                },
+                "config_rotate_mode": "MANUAL",
+                "viewgroup_items": [
+                  {
+                    "internal_type": "ShapeModule",
+                    "internal_toggles": {
+                      "shape_height": 10,
+                      "position_padding_bottom": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "shape_height": "$gv(size)/6$",
+                      "position_padding_bottom": "$gv(size)/3$"
+                    },
+                    "shape_type": "RECT",
+                    "shape_width": 2.0,
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg1"
+                    }
+                  },
+                  {
+                    "internal_type": "TextModule",
+                    "internal_toggles": {
+                      "position_padding_bottom": 10,
+                      "text_size": 10,
+                      "position_padding_right": 0,
+                      "position_padding_left": 10,
+                      "text_rotate_mode": 10,
+                      "paint_color": 100
+                    },
+                    "internal_formulas": {
+                      "position_padding_bottom": "$gv(size)/3$",
+                      "text_size": "$gv(size)/25$",
+                      "position_padding_right": "$gv(size)/20$",
+                      "position_padding_left": "$gv(size)/20$",
+                      "text_rotate_mode": "$if(360*(60*df(\"h\", ai(moonset))+df(\"m\", ai(moonset)))/1440<180,DEG270,DEG90)$"
+                    },
+                    "text_expression": "$df(\"hh:mm\", gv(mset))$",
+                    "text_rotate_mode": "DEG90",
+                    "position_padding_bottom": 325.0,
+                    "internal_globals": {
+                      "paint_color": "fg4"
+                    }
+                  }
+                ]
+              },
+              {
+                "internal_type": "ShapeModule",
+                "internal_toggles": {
+                  "shape_width": 10,
+                  "paint_stroke": 10,
+                  "paint_color": 100
+                },
+                "internal_formulas": {
+                  "paint_stroke": "$gv(size)/200$",
+                  "shape_width": "$gv(size)/2$"
+                },
+                "internal_globals": {
+                  "shape_width": "size",
+                  "paint_color": "fg1"
+                },
+                "shape_type": "CIRCLE",
+                "paint_style": "STROKE",
+                "internal_title": "Inner"
+              }
+            ]
+          },
+          {
+            "internal_type": "OverlapLayerModule",
+            "internal_title": "Core",
+            "internal_events": [
+              {
+                "type": "SINGLE_TAP",
+                "action": "SWITCH_GLOBAL",
+                "switch": "tomorrow"
+              }
+            ],
+            "viewgroup_items": [
+              {
+                "internal_type": "ShapeModule",
+                "internal_toggles": {
+                  "shape_width": 10,
+                  "paint_stroke": 10,
+                  "paint_color": 100
+                },
+                "internal_formulas": {
+                  "paint_stroke": "$gv(size)/200$",
+                  "shape_width": "$gv(size)/6$"
+                },
+                "internal_globals": {
+                  "shape_width": "size",
+                  "paint_color": "fg1"
+                },
+                "shape_type": "CIRCLE",
+                "paint_style": "STROKE",
+                "internal_title": "Centre"
+              },
+              {
+                "internal_type": "ShapeModule",
+                "internal_title": "Dot",
+                "internal_toggles": {
+                  "paint_color": 100
+                },
+                "internal_globals": {
+                  "paint_color": "fg1"
+                },
+                "shape_type": "CIRCLE",
+                "shape_width": 4.0
+              },
+              {
+                "internal_type": "TextModule",
+                "internal_toggles": {
+                  "text_size": 10,
+                  "paint_color": 100
+                },
+                "internal_formulas": {
+                  "text_size": "$gv(size)/25$"
+                },
+                "text_expression": "$if(gv(tomorrow), \">\", df(hh:mm))$",
+                "internal_globals": {
+                  "paint_color": "fg4"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "internal_type": "KomponentModule",
+        "internal_title": "BOM Hourly",
+        "internal_author_email": "michael.pc168@gmail.com",
+        "internal_author_name": "M",
+        "globals_list": {
+          "bomurl": {
+            "index": 1,
+            "type": "TEXT",
+            "title": "BOMurl",
+            "value": "https://api.weather.bom.gov.au/v1/",
+            "toggles": 1
+          },
+          "bomghash": {
+            "index": 2,
+            "type": "TEXT",
+            "title": "BOMghash",
+            "value": "$if(wg(gv(bomurl)+\"/locations?search=\"+gv(lat)+\",\"+gv(lng), json, \".data.length()\"),wg(gv(bomurl)+\"/locations?search=\"+gv(lat)+\",\"+gv(lng), json, .data[0].geohash), \"\")$",
+            "toggles": 1
+          },
+          "lat": {
+            "index": 3,
+            "type": "TEXT",
+            "title": "lat",
+            "value": "$li(lat)$"
+          },
+          "lng": {
+            "index": 4,
+            "type": "TEXT",
+            "title": "lng",
+            "value": "$li(lon)$",
+            "toggles": 1
+          },
+          "burlhour": {
+            "index": 5,
+            "type": "TEXT",
+            "title": "BurlHour",
+            "value": "$if(gv(bomghash),gv(bomurl)+\"locations/\"+ tc(cut,gv(bomghash),6)+\"/forecasts/hourly\",\"\")$",
+            "toggles": 1
+          },
+          "burlday": {
+            "index": 6,
+            "type": "TEXT",
+            "title": "BurlDay",
+            "value": "$if(gv(bomghash),gv(bomurl)+\"locations/\"+ gv(bomghash)+\"/forecasts/daily\",\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp0": {
+            "index": 7,
+            "type": "TEXT",
+            "title": "BHrTemp0",
+            "description": "hourly.data[0].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[0])&wg(gv(burlhour),json,.data.[0].temp),wg(gv(burlhour),json,.data.[0].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp1": {
+            "index": 8,
+            "type": "TEXT",
+            "title": "BHrTemp1",
+            "description": "hourly.data[1].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[1])&wg(gv(burlhour),json,.data.[1].temp),wg(gv(burlhour),json,.data.[1].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp2": {
+            "index": 9,
+            "type": "TEXT",
+            "title": "BHrTemp2",
+            "description": "hourly.data[2].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[2])&wg(gv(burlhour),json,.data.[2].temp),wg(gv(burlhour),json,.data.[2].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp3": {
+            "index": 10,
+            "type": "TEXT",
+            "title": "BHrTemp3",
+            "description": "hourly.data[3].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[3])&wg(gv(burlhour),json,.data.[3].temp),wg(gv(burlhour),json,.data.[3].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp4": {
+            "index": 11,
+            "type": "TEXT",
+            "title": "BHrTemp4",
+            "description": "hourly.data[4].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[4])&wg(gv(burlhour),json,.data.[4].temp),wg(gv(burlhour),json,.data.[4].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp5": {
+            "index": 12,
+            "type": "TEXT",
+            "title": "BHrTemp5",
+            "description": "hourly.data[5].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[5])&wg(gv(burlhour),json,.data.[5].temp),wg(gv(burlhour),json,.data.[5].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp6": {
+            "index": 13,
+            "type": "TEXT",
+            "title": "BHrTemp6",
+            "description": "hourly.data[6].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[6])&wg(gv(burlhour),json,.data.[6].temp),wg(gv(burlhour),json,.data.[6].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp7": {
+            "index": 14,
+            "type": "TEXT",
+            "title": "BHrTemp7",
+            "description": "hourly.data[7].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[7])&wg(gv(burlhour),json,.data.[7].temp),wg(gv(burlhour),json,.data.[7].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemp8": {
+            "index": 15,
+            "type": "TEXT",
+            "title": "BHrTemp8",
+            "description": "hourly.data[8].temp",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[8])&wg(gv(burlhour),json,.data.[8].temp),wg(gv(burlhour),json,.data.[8].temp),\"\")$",
+            "toggles": 1
+          },
+          "bhricon0": {
+            "index": 16,
+            "type": "TEXT",
+            "title": "BHrIcon0",
+            "description": "hourly.data[0].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[0])&wg(gv(burlhour),json,.data.[0].icon_descriptor),wg(gv(burlhour),json,.data.[0].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bhricon1": {
+            "index": 17,
+            "type": "TEXT",
+            "title": "BHrIcon1",
+            "description": "hourly.data[1].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[1])&wg(gv(burlhour),json,.data.[1].icon_descriptor),wg(gv(burlhour),json,.data.[1].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bhricon2": {
+            "index": 18,
+            "type": "TEXT",
+            "title": "BHrIcon2",
+            "description": "hourly.data[2].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[2])&wg(gv(burlhour),json,.data.[2].icon_descriptor),wg(gv(burlhour),json,.data.[2].icon_descriptor),\"\")$",
+            "toggles": 100
+          },
+          "bhricon3": {
+            "index": 19,
+            "type": "TEXT",
+            "title": "BHrIcon3",
+            "description": "hourly.data[3].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[3])&wg(gv(burlhour),json,.data.[3].icon_descriptor),wg(gv(burlhour),json,.data.[3].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bhricon4": {
+            "index": 20,
+            "type": "TEXT",
+            "title": "BHrIcon4",
+            "description": "hourly.data[4].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[4])&wg(gv(burlhour),json,.data.[4].icon_descriptor),wg(gv(burlhour),json,.data.[4].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bhricon5": {
+            "index": 21,
+            "type": "TEXT",
+            "title": "BHrIcon5",
+            "description": "hourly.data[5].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[5])&wg(gv(burlhour),json,.data.[5].icon_descriptor),wg(gv(burlhour),json,.data.[5].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bhricon6": {
+            "index": 22,
+            "type": "TEXT",
+            "title": "BHrIcon6",
+            "description": "hourly.data[6].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[6])&wg(gv(burlhour),json,.data.[6].icon_descriptor),wg(gv(burlhour),json,.data.[6].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bhricon7": {
+            "index": 23,
+            "type": "TEXT",
+            "title": "BHrIcon7",
+            "description": "hourly.data[7].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[7])&wg(gv(burlhour),json,.data.[7].icon_descriptor),wg(gv(burlhour),json,.data.[7].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bhricon8": {
+            "index": 24,
+            "type": "TEXT",
+            "title": "BHrIcon8",
+            "description": "hourly.data[8].icon_descriptor",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[8])&wg(gv(burlhour),json,.data.[8].icon_descriptor),wg(gv(burlhour),json,.data.[8].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bdasr0": {
+            "index": 25,
+            "type": "TEXT",
+            "title": "BDaSr0",
+            "description": "daily.data[0].astronomical.sunrise_time",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[0])&wg(gv(burlday),json,.data.[0].astronomical)&wg(gv(burlday),json,.data.[0].astronomical.sunrise_time),wg(gv(burlday),json,.data.[0].astronomical.sunrise_time),\"\")$",
+            "toggles": 1
+          },
+          "bdass0": {
+            "index": 26,
+            "type": "TEXT",
+            "title": "BDaSs0",
+            "description": "daily.data[0].astronomical.sunset_time",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[0])&wg(gv(burlday),json,.data.[0].astronomical)&wg(gv(burlday),json,.data.[0].astronomical.sunset_time),wg(gv(burlday),json,.data.[0].astronomical.sunset_time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime0": {
+            "index": 27,
+            "type": "TEXT",
+            "title": "BHrTime0",
+            "description": "hourly.data[0].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[0])&wg(gv(burlhour),json,.data.[0].time),wg(gv(burlhour),json,.data.[0].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime1": {
+            "index": 28,
+            "type": "TEXT",
+            "title": "BHrTime1",
+            "description": "hourly.data[1].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[1])&wg(gv(burlhour),json,.data.[1].time),wg(gv(burlhour),json,.data.[1].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime2": {
+            "index": 29,
+            "type": "TEXT",
+            "title": "BHrTime2",
+            "description": "hourly.data[2].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[2])&wg(gv(burlhour),json,.data.[2].time),wg(gv(burlhour),json,.data.[2].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime3": {
+            "index": 30,
+            "type": "TEXT",
+            "title": "BHrTime3",
+            "description": "hourly.data[3].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[3])&wg(gv(burlhour),json,.data.[3].time),wg(gv(burlhour),json,.data.[3].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime4": {
+            "index": 31,
+            "type": "TEXT",
+            "title": "BHrTime4",
+            "description": "hourly.data[4].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[4])&wg(gv(burlhour),json,.data.[4].time),wg(gv(burlhour),json,.data.[4].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime5": {
+            "index": 32,
+            "type": "TEXT",
+            "title": "BHrTime5",
+            "description": "hourly.data[5].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[5])&wg(gv(burlhour),json,.data.[5].time),wg(gv(burlhour),json,.data.[5].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime6": {
+            "index": 33,
+            "type": "TEXT",
+            "title": "BHrTime6",
+            "description": "hourly.data[6].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[6])&wg(gv(burlhour),json,.data.[6].time),wg(gv(burlhour),json,.data.[6].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime7": {
+            "index": 34,
+            "type": "TEXT",
+            "title": "BHrTime7",
+            "description": "hourly.data[7].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[7])&wg(gv(burlhour),json,.data.[7].time),wg(gv(burlhour),json,.data.[7].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtime8": {
+            "index": 35,
+            "type": "TEXT",
+            "title": "BHrTime8",
+            "description": "hourly.data[7].time",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[8])&wg(gv(burlhour),json,.data.[8].time),wg(gv(burlhour),json,.data.[8].time),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf0": {
+            "index": 36,
+            "type": "TEXT",
+            "title": "BHrTemF0",
+            "description": "hourly.data[0].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[0])&wg(gv(burlhour),json,.data.[0].temp_feels_like),wg(gv(burlhour),json,.data.[0].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf1": {
+            "index": 37,
+            "type": "TEXT",
+            "title": "BHrTemF1",
+            "description": "hourly.data[1].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[1])&wg(gv(burlhour),json,.data.[1].temp_feels_like),wg(gv(burlhour),json,.data.[1].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf2": {
+            "index": 38,
+            "type": "TEXT",
+            "title": "BHrTemF2",
+            "description": "hourly.data[2].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[2])&wg(gv(burlhour),json,.data.[2].temp_feels_like),wg(gv(burlhour),json,.data.[2].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf3": {
+            "index": 39,
+            "type": "TEXT",
+            "title": "BHrTemF3",
+            "description": "hourly.data[3].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[3])&wg(gv(burlhour),json,.data.[3].temp_feels_like),wg(gv(burlhour),json,.data.[3].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf4": {
+            "index": 40,
+            "type": "TEXT",
+            "title": "BHrTemF4",
+            "description": "hourly.data[4].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[4])&wg(gv(burlhour),json,.data.[4].temp_feels_like),wg(gv(burlhour),json,.data.[4].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf5": {
+            "index": 41,
+            "type": "TEXT",
+            "title": "BHrTemF5",
+            "description": "hourly.data[5].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[5])&wg(gv(burlhour),json,.data.[5].temp_feels_like),wg(gv(burlhour),json,.data.[5].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf6": {
+            "index": 42,
+            "type": "TEXT",
+            "title": "BHrTemF6",
+            "description": "hourly.data[6].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[6])&wg(gv(burlhour),json,.data.[6].temp_feels_like),wg(gv(burlhour),json,.data.[6].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf7": {
+            "index": 43,
+            "type": "TEXT",
+            "title": "BHrTemF7",
+            "description": "hourly.data[7].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[7])&wg(gv(burlhour),json,.data.[7].temp_feels_like),wg(gv(burlhour),json,.data.[7].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrtemf8": {
+            "index": 44,
+            "type": "TEXT",
+            "title": "BHrTemF8",
+            "description": "hourly.data[8].temp_feels_like",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[8])&wg(gv(burlhour),json,.data.[8].temp_feels_like),wg(gv(burlhour),json,.data.[8].temp_feels_like),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain0": {
+            "index": 45,
+            "type": "TEXT",
+            "title": "BHrRain0",
+            "description": "hourly.data[0].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[0])&wg(gv(burlhour),json,.data.[0].rain),wg(gv(burlhour),json,.data.[0].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain1": {
+            "index": 46,
+            "type": "TEXT",
+            "title": "BHrRain1",
+            "description": "hourly.data[1].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[1])&wg(gv(burlhour),json,.data.[1].rain),wg(gv(burlhour),json,.data.[1].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain2": {
+            "index": 47,
+            "type": "TEXT",
+            "title": "BHrRain2",
+            "description": "hourly.data[2].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[2])&wg(gv(burlhour),json,.data.[2].rain),wg(gv(burlhour),json,.data.[2].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain3": {
+            "index": 48,
+            "type": "TEXT",
+            "title": "BHrRain3",
+            "description": "hourly.data[3].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[3])&wg(gv(burlhour),json,.data.[3].rain),wg(gv(burlhour),json,.data.[3].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain4": {
+            "index": 49,
+            "type": "TEXT",
+            "title": "BHrRain4",
+            "description": "hourly.data[4].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[4])&wg(gv(burlhour),json,.data.[4].rain),wg(gv(burlhour),json,.data.[4].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain5": {
+            "index": 50,
+            "type": "TEXT",
+            "title": "BHrRain5",
+            "description": "hourly.data[5].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[5])&wg(gv(burlhour),json,.data.[5].rain),wg(gv(burlhour),json,.data.[5].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain6": {
+            "index": 51,
+            "type": "TEXT",
+            "title": "BHrRain6",
+            "description": "hourly.data[6].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[6])&wg(gv(burlhour),json,.data.[6].rain),wg(gv(burlhour),json,.data.[6].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain7": {
+            "index": 52,
+            "type": "TEXT",
+            "title": "BHrRain7",
+            "description": "hourly.data[7].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[7])&wg(gv(burlhour),json,.data.[7].rain),wg(gv(burlhour),json,.data.[7].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrrain8": {
+            "index": 53,
+            "type": "TEXT",
+            "title": "BHrRain8",
+            "description": "hourly.data[8].rain.chance",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[8])&wg(gv(burlhour),json,.data.[8].rain),wg(gv(burlhour),json,.data.[8].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bhrraiu0": {
+            "index": 54,
+            "type": "TEXT",
+            "title": "bhuRaiU0",
+            "description": "hourly.data[0].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[0].rain.amount.max),wg(gv(burlhour),json,.data.[0].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu1": {
+            "index": 55,
+            "type": "TEXT",
+            "title": "bhuRaiU1",
+            "description": "hourly.data[1].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[1].rain.amount.max),wg(gv(burlhour),json,.data.[1].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu2": {
+            "index": 56,
+            "type": "TEXT",
+            "title": "bhuRaiU2",
+            "description": "hourly.data[2].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[2].rain.amount.max),wg(gv(burlhour),json,.data.[2].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu3": {
+            "index": 57,
+            "type": "TEXT",
+            "title": "bhuRaiU3",
+            "description": "hourly.data[3].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[3].rain.amount.max),wg(gv(burlhour),json,.data.[3].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu4": {
+            "index": 58,
+            "type": "TEXT",
+            "title": "bhuRaiU4",
+            "description": "hourly.data[4].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[4].rain.amount.max),wg(gv(burlhour),json,.data.[4].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu5": {
+            "index": 59,
+            "type": "TEXT",
+            "title": "bhuRaiU5",
+            "description": "hourly.data[5].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[5].rain.amount.max),wg(gv(burlhour),json,.data.[5].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu6": {
+            "index": 60,
+            "type": "TEXT",
+            "title": "bhuRaiU6",
+            "description": "hourly.data[6].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[6].rain.amount.max),wg(gv(burlhour),json,.data.[6].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu7": {
+            "index": 61,
+            "type": "TEXT",
+            "title": "bhuRaiU7",
+            "description": "hourly.data[7].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[7].rain.amount.max),wg(gv(burlhour),json,.data.[7].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrraiu8": {
+            "index": 62,
+            "type": "TEXT",
+            "title": "bhuRaiU8",
+            "description": "hourly.data[8].rain.amount.max",
+            "value": "$if(wg(gv(burlhour),json,.data.[8].rain.amount.max),wg(gv(burlhour),json,.data.[8].rain.amount.max))$",
+            "toggles": 1
+          },
+          "bhrrail0": {
+            "index": 63,
+            "type": "TEXT",
+            "title": "bhuRaiL0",
+            "description": "hourly.data[0].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[0])&wg(gv(burlhour),json,.data.[0].rain)&wg(gv(burlhour),json,.data.[0].rain.amount),wg(gv(burlhour),json,.data.[0].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail1": {
+            "index": 64,
+            "type": "TEXT",
+            "title": "bhuRaiL1",
+            "description": "hourly.data[1].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[1])&wg(gv(burlhour),json,.data.[1].rain)&wg(gv(burlhour),json,.data.[1].rain.amount),wg(gv(burlhour),json,.data.[1].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail2": {
+            "index": 65,
+            "type": "TEXT",
+            "title": "bhuRaiL2",
+            "description": "hourly.data[2].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[2])&wg(gv(burlhour),json,.data.[2].rain)&wg(gv(burlhour),json,.data.[2].rain.amount),wg(gv(burlhour),json,.data.[2].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail3": {
+            "index": 66,
+            "type": "TEXT",
+            "title": "bhuRaiL3",
+            "description": "hourly.data[3].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[3])&wg(gv(burlhour),json,.data.[3].rain)&wg(gv(burlhour),json,.data.[3].rain.amount),wg(gv(burlhour),json,.data.[3].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail4": {
+            "index": 67,
+            "type": "TEXT",
+            "title": "bhuRaiL4",
+            "description": "hourly.data[4].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[4])&wg(gv(burlhour),json,.data.[4].rain)&wg(gv(burlhour),json,.data.[4].rain.amount),wg(gv(burlhour),json,.data.[4].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail5": {
+            "index": 68,
+            "type": "TEXT",
+            "title": "bhuRaiL5",
+            "description": "hourly.data[5].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[5])&wg(gv(burlhour),json,.data.[5].rain)&wg(gv(burlhour),json,.data.[5].rain.amount),wg(gv(burlhour),json,.data.[5].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail6": {
+            "index": 69,
+            "type": "TEXT",
+            "title": "bhuRaiL6",
+            "description": "hourly.data[6].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[6])&wg(gv(burlhour),json,.data.[6].rain)&wg(gv(burlhour),json,.data.[6].rain.amount),wg(gv(burlhour),json,.data.[6].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail7": {
+            "index": 70,
+            "type": "TEXT",
+            "title": "bhuRaiL7",
+            "description": "hourly.data[7].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[7])&wg(gv(burlhour),json,.data.[7].rain)&wg(gv(burlhour),json,.data.[7].rain.amount),wg(gv(burlhour),json,.data.[7].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "bhrrail8": {
+            "index": 71,
+            "type": "TEXT",
+            "title": "bhuRaiL8",
+            "description": "hourly.data[8].rain.amount.min",
+            "value": "$if(wg(gv(burlhour),json,.data)&wg(gv(burlhour),json,.data.[8])&wg(gv(burlhour),json,.data.[8].rain)&wg(gv(burlhour),json,.data.[8].rain.amount),wg(gv(burlhour),json,.data.[8].rain.amount.min),\"\")$",
+            "toggles": 1
+          },
+          "mintemp": {
+            "index": 72,
+            "type": "NUMBER",
+            "title": "minTemp",
+            "description": "minTemp",
+            "min": -20,
+            "max": 50,
+            "value": 0.0
+          },
+          "maxtemp": {
+            "index": 73,
+            "type": "NUMBER",
+            "title": "maxTemp",
+            "description": "maxTemp",
+            "min": -20,
+            "max": 50,
+            "value": 30.0
+          },
+          "maxrain": {
+            "index": 74,
+            "type": "NUMBER",
+            "title": "maxRain",
+            "description": "maxRain",
+            "min": 0,
+            "max": 100,
+            "value": 10.0
+          },
+          "bdasr1": {
+            "index": 75,
+            "type": "TEXT",
+            "title": "BDaSr1",
+            "description": "daily.data[1].astronomical.sunrise_time",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[1])&wg(gv(burlday),json,.data.[1].astronomical)&wg(gv(burlday),json,.data.[1].astronomical.sunrise_time),wg(gv(burlday),json,.data.[1].astronomical.sunrise_time),\"\")$",
+            "toggles": 1
+          },
+          "bdass1": {
+            "index": 76,
+            "type": "TEXT",
+            "title": "BDaSs1",
+            "description": "daily.data[1].astronomical.sunset_time",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[1])&wg(gv(burlday),json,.data.[1].astronomical)&wg(gv(burlday),json,.data.[1].astronomical.sunrise_time),wg(gv(burlday),json,.data.[1].astronomical.sunrise_time),\"\")$",
+            "toggles": 1
+          }
+        },
+        "position_anchor": "TOPLEFT",
+        "position_offset_y": 1020.0,
+        "viewgroup_items": [
+          {
+            "internal_type": "StackLayerModule",
+            "internal_title": "Hourly",
+            "config_stacking": "HORIZONTAL_TOP",
+            "viewgroup_items": [
+              {
+                "internal_type": "StackLayerModule",
+                "internal_title": "0",
+                "config_stacking": "VERTICAL_CENTER",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime0),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon0)=\"sunny\",if((tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon0)=\"mostly_sunny\"|gv(bhricon0)=\"partly_cloudy\",if((tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon0)=\"light_shower\"|gv(bhricon0)=\"shower\",if((tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon0)=\"rain\",\"weather-pouring\",if(gv(bhricon0)=\"storm\",\"weather-lightning\",if(gv(bhricon0)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon0)=\"clear\",if((tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime0),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime0),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon0)=\"hail\",\"weather-hail\",if(gv(bhricon0)=\"fog\",\"weather-fog\",if(gv(bhricon0)=\"snow\",\"weather-snowy\",if(gv(bhricon0)=\"torndao\",\"weather-tornado\",if(gv(bhricon0)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon0)=\"windy\",\"weather-windy\",if(gv(bhricon0)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-fog#H4sIAAAAAAAA/6WSwW7CMAyG73sKK/e4sZ2kFFEO48JhPETVMYJUKCodRXv6uRsb7NLLIjX+7fz9/qrK4nzZwRM8rOuhOZ5Lk/r+NM+yYRhwEGy7XcbOuUzt5q//st8Oz+21NA4csMfvzfx6lotT1Sd42zdNaer3rtse+1XbtJ2B19JsBCgkchUBwUgYK907q2otj72lR6+lAwm4FKYAyYYpwkZ3rgKE2yjYUJNllACCYj1E62tBrzkQkT0wxqgq6OPkhQooakYtTv1FDoR5BA8+Wa4Y+IvqLFvWwUXDf5Kc1aRVgWOfox9xM1blIhSKW0XMRZXL9UByKEDnlYDcXlZ17wBJg9eE9HFQRuJ//FD9ukQyCZhNAUy2XIwXZfkJIaP9o10CAAA="
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp0)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf0)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain0)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail0)$ - $gv(bhrraiu0)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "1",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime1),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon1)=\"sunny\",if((tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon1)=\"mostly_sunny\"|gv(bhricon1)=\"partly_cloudy\",if((tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon1)=\"light_shower\"|gv(bhricon1)=\"shower\",if((tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon1)=\"rain\",\"weather-pouring\",if(gv(bhricon1)=\"storm\",\"weather-lightning\",if(gv(bhricon1)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon1)=\"clear\",if((tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime1),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime1),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon1)=\"hail\",\"weather-hail\",if(gv(bhricon1)=\"fog\",\"weather-fog\",if(gv(bhricon1)=\"snow\",\"weather-snowy\",if(gv(bhricon1)=\"torndao\",\"weather-tornado\",if(gv(bhricon1)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon1)=\"windy\",\"weather-windy\",if(gv(bhricon1)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp1)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf1)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain1)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail1)$ - $gv(bhrraiu1)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "2",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime2),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon2)=\"sunny\",if((tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon2)=\"mostly_sunny\"|gv(bhricon2)=\"partly_cloudy\",if((tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon2)=\"light_shower\"|gv(bhricon2)=\"shower\",if((tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon2)=\"rain\",\"weather-pouring\",if(gv(bhricon2)=\"storm\",\"weather-lightning\",if(gv(bhricon2)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon2)=\"clear\",if((tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime2),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime2),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon2)=\"hail\",\"weather-hail\",if(gv(bhricon2)=\"fog\",\"weather-fog\",if(gv(bhricon2)=\"snow\",\"weather-snowy\",if(gv(bhricon2)=\"torndao\",\"weather-tornado\",if(gv(bhricon2)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon2)=\"windy\",\"weather-windy\",if(gv(bhricon2)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp2)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf2)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain2)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail2)$ - $gv(bhrraiu2)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "3",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime3),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon3)=\"sunny\",if((tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon3)=\"mostly_sunny\"|gv(bhricon3)=\"partly_cloudy\",if((tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon3)=\"light_shower\"|gv(bhricon3)=\"shower\",if((tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon3)=\"rain\",\"weather-pouring\",if(gv(bhricon3)=\"storm\",\"weather-lightning\",if(gv(bhricon3)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon3)=\"clear\",if((tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime3),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime3),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon3)=\"hail\",\"weather-hail\",if(gv(bhricon3)=\"fog\",\"weather-fog\",if(gv(bhricon3)=\"snow\",\"weather-snowy\",if(gv(bhricon3)=\"torndao\",\"weather-tornado\",if(gv(bhricon3)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon3)=\"windy\",\"weather-windy\",if(gv(bhricon3)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp3)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf3)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain3)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail3)$ - $gv(bhrraiu3)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "4",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime4),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon4)=\"sunny\",if((tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon4)=\"mostly_sunny\"|gv(bhricon4)=\"partly_cloudy\",if((tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon4)=\"light_shower\"|gv(bhricon4)=\"shower\",if((tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon4)=\"rain\",\"weather-pouring\",if(gv(bhricon4)=\"storm\",\"weather-lightning\",if(gv(bhricon4)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon4)=\"clear\",if((tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime4),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime4),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon4)=\"hail\",\"weather-hail\",if(gv(bhricon4)=\"fog\",\"weather-fog\",if(gv(bhricon4)=\"snow\",\"weather-snowy\",if(gv(bhricon4)=\"torndao\",\"weather-tornado\",if(gv(bhricon4)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon4)=\"windy\",\"weather-windy\",if(gv(bhricon4)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp4)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf4)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain4)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail4)$ - $gv(bhrraiu4)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "5",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime5),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon5)=\"sunny\",if((tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon5)=\"mostly_sunny\"|gv(bhricon5)=\"partly_cloudy\",if((tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon5)=\"light_shower\"|gv(bhricon5)=\"shower\",if((tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon5)=\"rain\",\"weather-pouring\",if(gv(bhricon5)=\"storm\",\"weather-lightning\",if(gv(bhricon5)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon5)=\"clear\",if((tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime5),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime5),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon5)=\"hail\",\"weather-hail\",if(gv(bhricon5)=\"fog\",\"weather-fog\",if(gv(bhricon5)=\"snow\",\"weather-snowy\",if(gv(bhricon5)=\"torndao\",\"weather-tornado\",if(gv(bhricon5)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon5)=\"windy\",\"weather-windy\",if(gv(bhricon5)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp5)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf5)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain5)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail5)$ - $gv(bhrraiu5)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "6",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime6),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon6)=\"sunny\",if((tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon6)=\"mostly_sunny\"|gv(bhricon6)=\"partly_cloudy\",if((tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon6)=\"light_shower\"|gv(bhricon6)=\"shower\",if((tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon6)=\"rain\",\"weather-pouring\",if(gv(bhricon6)=\"storm\",\"weather-lightning\",if(gv(bhricon6)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon6)=\"clear\",if((tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime6),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime6),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon6)=\"hail\",\"weather-hail\",if(gv(bhricon6)=\"fog\",\"weather-fog\",if(gv(bhricon6)=\"snow\",\"weather-snowy\",if(gv(bhricon6)=\"torndao\",\"weather-tornado\",if(gv(bhricon6)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon6)=\"windy\",\"weather-windy\",if(gv(bhricon6)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp6)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf6)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain6)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail6)$ - $gv(bhrraiu6)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "7",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime7),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon7)=\"sunny\",if((tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon7)=\"mostly_sunny\"|gv(bhricon7)=\"partly_cloudy\",if((tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon7)=\"light_shower\"|gv(bhricon7)=\"shower\",if((tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon7)=\"rain\",\"weather-pouring\",if(gv(bhricon7)=\"storm\",\"weather-lightning\",if(gv(bhricon7)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon7)=\"clear\",if((tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime7),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime7),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon7)=\"hail\",\"weather-hail\",if(gv(bhricon7)=\"fog\",\"weather-fog\",if(gv(bhricon7)=\"snow\",\"weather-snowy\",if(gv(bhricon7)=\"torndao\",\"weather-tornado\",if(gv(bhricon7)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon7)=\"windy\",\"weather-windy\",if(gv(bhricon7)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp7)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf7)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain7)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail7)$ - $gv(bhrraiu7)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "config_stacking": "VERTICAL_CENTER",
+                "internal_title": "8",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(hh,dp(gv(bhrtime8),auto))$"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bhricon8)=\"sunny\",if((tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny\",\"weather-night\"),if(gv(bhricon8)=\"mostly_sunny\"|gv(bhricon8)=\"partly_cloudy\",if((tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-cloudy\",\"weather-night-partly-cloudy\"),if(gv(bhricon8)=\"light_shower\"|gv(bhricon8)=\"shower\",if((tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-partly-rainy\",\"weather-rainy\"),if(gv(bhricon8)=\"rain\",\"weather-pouring\",if(gv(bhricon8)=\"storm\",\"weather-lightning\",if(gv(bhricon8)=\"cloudy\",\"weather-cloudy\",if(gv(bhricon8)=\"clear\",if((tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr0),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass0),auto),S)<=0)|(tf(dp(gv(bhrtime8),auto)-dp(gv(bdasr1),auto),S)>=0&tf(dp(gv(bhrtime8),auto)-dp(gv(bdass1),auto),S)<=0),\"weather-sunny-off\",\"weather-night\"),if(gv(bhricon8)=\"hail\",\"weather-hail\",if(gv(bhricon8)=\"fog\",\"weather-fog\",if(gv(bhricon8)=\"snow\",\"weather-snowy\",if(gv(bhricon8)=\"torndao\",\"weather-tornado\",if(gv(bhricon8)=\"cyclone\",\"weather-hurricane\",if(gv(bhricon8)=\"windy\",\"weather-windy\",if(gv(bhricon8)=\"hazy\",\"weather-fog\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-night#H4sIAAAAAAAA/1VSy27cMAy89ysI30WL1LvY3UNz3Z8I3DQJIGeDzTYO8vUdym3R2jBFc0acEe3D2/sjfaF/ro+1v7wdp6fb7fXrPG/bxlvgy/VxVu/9DPr0P//9+WH7dvk4Tp48aeQ9TH85p8Pr/e2Jfjz3fpyWn9frw8vt7tIv14m+H6dVCpdE2NG6U06BhFvs3IQC+2y1HJxwlT2lkQJ2f+BkcItnUY6RYhfUXRgLhc81cKIMfgcrR2zX1Dk1k6lWK3ikjIxGBtAa1rMkcybS1TqyT2epaNY657E9fa6Q1wrzLS1cAzgVQFFrZI/RalocB3hLjnPmanqDpuUOClJIA1Wu0VZ0gsXGviw43zhk2xPxrJG8k8gSF46OI1d1XPJoNZou8Ot+jzBwyEN9+IAFhRDXbN4TvNpLg67X+8Yt0wh+3FYc8LqPTI2E6ZrrEY0krnCFtQinilNYMKshuGTlZrgaVu1LSkRWqECFA2bjMeAlmBCCoI7zg6U7Aso0nw72s51+Aam51ZihAgAA"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temp",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrtemp8)$°",
+                        "text_size": 40.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "Feels $gv(bhrtemf8)$°",
+                        "text_size": 15.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "position_padding_top": 75.0,
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bhrrain8)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bhrrail8)$ - $gv(bhrraiu8)$mm"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "internal_type": "OverlapLayerModule",
+            "internal_title": "Graphs",
+            "position_anchor": "BOTTOM",
+            "position_padding_bottom": 75.0,
+            "viewgroup_items": [
+              {
+                "internal_type": "ShapeModule",
+                "internal_title": "Rainfall",
+                "shape_type": "PATH",
+                "shape_width": 700.0,
+                "shape_height": 50.0,
+                "shape_path": "M 0,100 L 0,$100-100*((if(gv(bhrraiu0),gv(bhrraiu0),0))/gv(maxRain))$ L 11,$100-100*((if(gv(bhrraiu0),gv(bhrraiu0),0))/gv(maxRain))$ L 11,$100-100*((if(gv(bhrraiu1),gv(bhrraiu1),0))/gv(maxRain))$ L 22,$100-100*((if(gv(bhrraiu1),gv(bhrraiu1),0))/gv(maxRain))$ L 22,$100-100*((if(gv(bhrraiu2),gv(bhrraiu2),0))/gv(maxRain))$ L 33,$100-100*((if(gv(bhrraiu2),gv(bhrraiu2),0))/gv(maxRain))$ L 33,$100-100*((if(gv(bhrraiu3),gv(bhrraiu3),0))/gv(maxRain))$ L 44,$100-100*((if(gv(bhrraiu3),gv(bhrraiu3),0))/gv(maxRain))$ L 44,$100-100*((if(gv(bhrraiu4),gv(bhrraiu4),0))/gv(maxRain))$ L 55,$100-100*((if(gv(bhrraiu4),gv(bhrraiu4),0))/gv(maxRain))$ L 55,$100-100*((if(gv(bhrraiu5),gv(bhrraiu5),0))/gv(maxRain))$ L 66,$100-100*((if(gv(bhrraiu5),gv(bhrraiu5),0))/gv(maxRain))$ L 66,$100-100*((if(gv(bhrraiu6),gv(bhrraiu6),0))/gv(maxRain))$ L 77,$100-100*((if(gv(bhrraiu6),gv(bhrraiu6),0))/gv(maxRain))$ L 77,$100-100*((if(gv(bhrraiu7),gv(bhrraiu7),0))/gv(maxRain))$ L 88,$100-100*((if(gv(bhrraiu7),gv(bhrraiu7),0))/gv(maxRain))$ L 88,$100-100*((if(gv(bhrraiu8),gv(bhrraiu8),0))/gv(maxRain))$ L 100,$100-100*((if(gv(bhrraiu8),gv(bhrraiu8),0))/gv(maxRain))$ L 100,100 Z\n",
+                "paint_color": "#FF8F8FFF",
+                "paint_stroke": 5.0,
+                "position_anchor": "BOTTOM"
+              },
+              {
+                "internal_type": "ShapeModule",
+                "internal_title": "Temperature",
+                "shape_type": "PATH",
+                "shape_width": 700.0,
+                "shape_height": 50.0,
+                "shape_path": "M 0,0 M6,$100-100*((gv(bhrtemp0)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 17,$100-100*((gv(bhrtemp1)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 28,$100-100*((gv(bhrtemp2)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 39,$100-100*((gv(bhrtemp3)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 50,$100-100*((gv(bhrtemp4)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 61,$100-100*((gv(bhrtemp5)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 72,$100-100*((gv(bhrtemp6)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 83,$100-100*((gv(bhrtemp7)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ L 94,$100-100*((gv(bhrtemp8)-gv(mintemp))/(gv(maxtemp)-gv(mintemp)))$ M 100,100",
+                "paint_style": "STROKE",
+                "paint_color": "#FFFF7C7C",
+                "paint_stroke": 2.0,
+                "position_anchor": "BOTTOM",
+                "position_padding_right": 40.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "internal_type": "KomponentModule",
+        "internal_title": "BOM Daily",
+        "position_anchor": "TOPLEFT",
+        "position_offset_y": 600.0,
+        "globals_list": {
+          "bomurl": {
+            "index": 1,
+            "type": "TEXT",
+            "title": "bomurl",
+            "value": "https://api.weather.bom.gov.au/v1/",
+            "toggles": 1
+          },
+          "lat": {
+            "index": 2,
+            "type": "TEXT",
+            "title": "lat",
+            "value": "$li(lat)$",
+            "toggles": 1
+          },
+          "lng": {
+            "index": 3,
+            "type": "TEXT",
+            "title": "lng",
+            "value": "$li(lon)$",
+            "toggles": 1
+          },
+          "bomghash": {
+            "index": 4,
+            "type": "TEXT",
+            "title": "bomghash",
+            "value": "$if(wg(gv(bomurl)+\"/locations?search=\"+gv(lat)+\",\"+gv(lng), json, \".data.length()\"),wg(gv(bomurl)+\"/locations?search=\"+gv(lat)+\",\"+gv(lng), json, .data[0].geohash), \"\")$",
+            "toggles": 1
+          },
+          "burlhour": {
+            "index": 5,
+            "type": "TEXT",
+            "title": "burlhour",
+            "value": "$if(gv(bomghash),gv(bomurl)+\"locations/\"+ tc(cut,gv(bomghash),6)+\"/forecasts/hourly\",\"\")$",
+            "toggles": 1
+          },
+          "burlday": {
+            "index": 6,
+            "type": "TEXT",
+            "title": "burlday",
+            "value": "$if(gv(bomghash),gv(bomurl)+\"locations/\"+ gv(bomghash)+\"/forecasts/daily\",\"\")$",
+            "toggles": 1
+          },
+          "bdaicon0": {
+            "index": 7,
+            "type": "TEXT",
+            "title": "BDaIcon0",
+            "description": "daily.data[0].icon_descriptor",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[0]),wg(gv(burlday),json,.data.[0].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bdaicon1": {
+            "index": 8,
+            "type": "TEXT",
+            "title": "BDaIcon1",
+            "description": "daily.data[1].icon_descriptor",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[1]),wg(gv(burlday),json,.data.[1].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bdaicon2": {
+            "index": 9,
+            "type": "TEXT",
+            "title": "BDaIcon2",
+            "description": "daily.data[2].icon_descriptor",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[2]),wg(gv(burlday),json,.data.[2].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bdaicon3": {
+            "index": 10,
+            "type": "TEXT",
+            "title": "BDaIcon3",
+            "description": "daily.data[3].icon_descriptor",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[3]),wg(gv(burlday),json,.data.[3].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bdaicon4": {
+            "index": 11,
+            "type": "TEXT",
+            "title": "BDaIcon4",
+            "description": "daily.data[4].icon_descriptor",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[4]),wg(gv(burlday),json,.data.[4].icon_descriptor),\"\")$",
+            "toggles": 1
+          },
+          "bdatemu0": {
+            "index": 12,
+            "type": "TEXT",
+            "title": "BDaTemU0",
+            "description": "daily.data[0].temp_max",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[0]),wg(gv(burlday),json,.data.[0].temp_max),\"\")$",
+            "toggles": 1
+          },
+          "bdatemu1": {
+            "index": 13,
+            "type": "TEXT",
+            "title": "BDaTemU1",
+            "description": "daily.data[1].temp_max",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[1]),wg(gv(burlday),json,.data.[1].temp_max),\"\")$",
+            "toggles": 1
+          },
+          "bdatemu2": {
+            "index": 14,
+            "type": "TEXT",
+            "title": "BDaTemU2",
+            "description": "daily.data[2].temp_max",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[2]),wg(gv(burlday),json,.data.[2].temp_max),\"\")$",
+            "toggles": 1
+          },
+          "bdatemu3": {
+            "index": 15,
+            "type": "TEXT",
+            "title": "BDaTemU3",
+            "description": "daily.data[3].temp_max",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[3]),wg(gv(burlday),json,.data.[3].temp_max),\"\")$",
+            "toggles": 1
+          },
+          "bdatemu4": {
+            "index": 16,
+            "type": "TEXT",
+            "title": "BDaTemU4",
+            "description": "daily.data[4].temp_max",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[4]),wg(gv(burlday),json,.data.[4].temp_max),\"\")$",
+            "toggles": 1
+          },
+          "bdateml0": {
+            "index": 17,
+            "type": "TEXT",
+            "title": "BDaTemL0",
+            "description": "daily.data[0].temp_min",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[0]),wg(gv(burlday),json,.data.[0].temp_min),\"\")$",
+            "toggles": 1
+          },
+          "bdateml1": {
+            "index": 18,
+            "type": "TEXT",
+            "title": "BDaTemL1",
+            "description": "daily.data[1].temp_min",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[1]),wg(gv(burlday),json,.data.[1].temp_min),\"\")$",
+            "toggles": 1
+          },
+          "bdateml2": {
+            "index": 19,
+            "type": "TEXT",
+            "title": "BDaTemL2",
+            "description": "daily.data[2].temp_min",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[2]),wg(gv(burlday),json,.data.[2].temp_min),\"\")$",
+            "toggles": 1
+          },
+          "bdateml3": {
+            "index": 20,
+            "type": "TEXT",
+            "title": "BDaTemL3",
+            "description": "daily.data[3].temp_min",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[3]),wg(gv(burlday),json,.data.[3].temp_min),\"\")$",
+            "toggles": 1
+          },
+          "bdateml4": {
+            "index": 21,
+            "type": "TEXT",
+            "title": "BDaTemL4",
+            "description": "daily.data[4].temp_min",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data.[4]),wg(gv(burlday),json,.data.[4].temp_min),\"\")$",
+            "toggles": 1
+          },
+          "bdarain0": {
+            "index": 22,
+            "type": "TEXT",
+            "title": "BDaRain0",
+            "description": "daily.data[0].rain.chance",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[0])&wg(gv(burlday),json,.data[0].rain),wg(gv(burlday),json,.data[0].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bdarain1": {
+            "index": 23,
+            "type": "TEXT",
+            "title": "BDaRain1",
+            "description": "daily.data[1].rain.chance",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[1])&wg(gv(burlday),json,.data[1].rain),wg(gv(burlday),json,.data[1].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bdarain2": {
+            "index": 24,
+            "type": "TEXT",
+            "title": "BDaRain2",
+            "description": "daily.data[2].rain.chance",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[2])&wg(gv(burlday),json,.data[2].rain),wg(gv(burlday),json,.data[2].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bdarain3": {
+            "index": 25,
+            "type": "TEXT",
+            "title": "BDaRain3",
+            "description": "daily.data[3].rain.chance",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[3])&wg(gv(burlday),json,.data[3].rain),wg(gv(burlday),json,.data[3].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bdarain4": {
+            "index": 26,
+            "type": "TEXT",
+            "title": "BDaRain4",
+            "description": "daily.data[4].rain.chance",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[4])&wg(gv(burlday),json,.data[4].rain),wg(gv(burlday),json,.data[4].rain.chance),\"\")$",
+            "toggles": 1
+          },
+          "bdarail0": {
+            "index": 27,
+            "type": "TEXT",
+            "title": "BDaRaiL0",
+            "description": "daily.data[0].rain.amount.lower_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[0])&wg(gv(burlday),json,.data[0].rain)&wg(gv(burlday),json,.data[0].rain.amount),wg(gv(burlday),json,.data[0].rain.amount.lower_range),\"\")$",
+            "toggles": 1
+          },
+          "bdarail1": {
+            "index": 28,
+            "type": "TEXT",
+            "title": "BDaRaiL1",
+            "description": "daily.data[1].rain.amount.lower_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[1])&wg(gv(burlday),json,.data[1].rain)&wg(gv(burlday),json,.data[1].rain.amount),wg(gv(burlday),json,.data[1].rain.amount.lower_range),\"\")$",
+            "toggles": 1
+          },
+          "bdarail2": {
+            "index": 29,
+            "type": "TEXT",
+            "title": "BDaRaiL0",
+            "description": "daily.data[2].rain.amount.lower_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[2])&wg(gv(burlday),json,.data[2].rain)&wg(gv(burlday),json,.data[2].rain.amount),wg(gv(burlday),json,.data[2].rain.amount.lower_range),\"\")$",
+            "toggles": 1
+          },
+          "bdarail3": {
+            "index": 30,
+            "type": "TEXT",
+            "title": "BDaRaiL3",
+            "description": "daily.data[3].rain.amount.lower_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[3])&wg(gv(burlday),json,.data[3].rain)&wg(gv(burlday),json,.data[3].rain.amount),wg(gv(burlday),json,.data[3].rain.amount.lower_range),\"\")$",
+            "toggles": 1
+          },
+          "bdarail4": {
+            "index": 31,
+            "type": "TEXT",
+            "title": "BDaRaiL4",
+            "description": "daily.data[4].rain.amount.lower_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[4])&wg(gv(burlday),json,.data[4].rain)&wg(gv(burlday),json,.data[4].rain.amount),wg(gv(burlday),json,.data[4].rain.amount.lower_range),\"\")$",
+            "toggles": 1
+          },
+          "bdaraiu0": {
+            "index": 32,
+            "type": "TEXT",
+            "title": "BDaRaiU0",
+            "description": "daily.data[0].rain.amount.upper_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[0])&wg(gv(burlday),json,.data[0].rain)&wg(gv(burlday),json,.data[0].rain.amount),wg(gv(burlday),json,.data[0].rain.amount.upper_range),\"\")$",
+            "toggles": 1
+          },
+          "bdaraiu1": {
+            "index": 33,
+            "type": "TEXT",
+            "title": "BDaRaiU1",
+            "description": "daily.data[1].rain.amount.upper_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[1])&wg(gv(burlday),json,.data[1].rain)&wg(gv(burlday),json,.data[1].rain.amount),wg(gv(burlday),json,.data[1].rain.amount.upper_range),\"\")$",
+            "toggles": 1
+          },
+          "bdaraiu2": {
+            "index": 34,
+            "type": "TEXT",
+            "title": "BDaRaiU2",
+            "description": "daily.data[2].rain.amount.upper_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[2])&wg(gv(burlday),json,.data[2].rain)&wg(gv(burlday),json,.data[2].rain.amount),wg(gv(burlday),json,.data[2].rain.amount.upper_range),\"\")$",
+            "toggles": 1
+          },
+          "bdaraiu3": {
+            "index": 35,
+            "type": "TEXT",
+            "title": "BDaRaiU3",
+            "description": "daily.data[3].rain.amount.upper_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[3])&wg(gv(burlday),json,.data[3].rain)&wg(gv(burlday),json,.data[3].rain.amount),wg(gv(burlday),json,.data[3].rain.amount.upper_range),\"\")$",
+            "toggles": 1
+          },
+          "bdaraiu4": {
+            "index": 36,
+            "type": "TEXT",
+            "title": "BDaRaiU4",
+            "description": "daily.data[4].rain.amount.upper_range",
+            "value": "$if(wg(gv(burlday),json,.data)&wg(gv(burlday),json,.data[4])&wg(gv(burlday),json,.data[4].rain)&wg(gv(burlday),json,.data[4].rain.amount),wg(gv(burlday),json,.data[4].rain.amount.upper_range),\"\")$",
+            "toggles": 1
+          }
+        },
+        "position_offset_x": 420.0,
+        "viewgroup_items": [
+          {
+            "internal_type": "StackLayerModule",
+            "internal_title": "Daily",
+            "viewgroup_items": [
+              {
+                "internal_type": "StackLayerModule",
+                "internal_title": "Today",
+                "config_stacking": "HORIZONTAL_CENTER",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(EEE,dp(wg(gv(burlday),json,.data[0].date),auto))$",
+                    "text_size": 30.0,
+                    "text_filter": [
+                      "UP"
+                    ],
+                    "text_rotate_mode": "DEG270"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bdaicon0)=\"sunny\",\"weather-sunny\",if(gv(bdaicon0)=\"mostly_sunny\"|gv(bdaicon0)=\"partly_cloudy\",\"weather-partly-cloudy\",if(gv(bdaicon0)=\"light_shower\"|gv(bdaicon0)=\"shower\",\"weather-partly-rainy\",if(gv(bdaicon0)=\"rainy\"|gv(bdaicon0)=\"rain\",\"weather-pouring\",if(gv(bdaicon0)=\"storm\",\"weather-lightning\",if(gv(bdaicon0)=\"cloudy\",\"weather-cloudy\",if(gv(bdaicon0)=\"clear\",\"weather-sunny-off\",if(gv(bdaicon0)=\"hail\",\"weather-hail\",if(gv(bdaicon0)=\"fog\",\"weather-fog\",if(gv(bdaicon0)=\"snow\",\"weather-snowy\",if(gv(bdaicon0)=\"tornado\",\"weather-tornado\",if(gv(bdaicon0)=\"cyclone\",\"weather-hurricane\",if(gv(bdaicon0)=\"windy\",\"weather-windy\",if(gv(bdaicon0)=\"hazy\",\"weather-hazy\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                    "icon_icon": "weather-hazy#H4sIAAAAAAAA/32Sz26DMAzG73sKK3ebOE4aMkGlrZde+hCo60olKBVlperTL2xoAw4FEcfOj+/Lv+x6O8ILTJ57XZ2vuSq77vKaJH3fUy/UtMfEaK2TiKs5fzsd+vfmnisNGoyl30b9MevsUnQlfJ6qKlf7r7Y9nLtNUzWtgo9c1WzAVIYkgJA1GxZaOXDEDthQamGI4K7IsR6rOKARfOyExIKvLPEKSdybJwPDp39eR8FCSm6PZC15i7QKwOSQUgFDJjxq9iQMuorS3kd3HwpPehDRo8pglmJ0cDu2wK5g4HGEkbcyzYH/sxi5ZD0tINcp6LlAifapgl0IYNwJu2DCnFkahLlBjR70QkGeKWwXM6wDxnUJyPh77JWmiAc2Ig7dNAMXRyc0ikrW2XCJ1t8fM5pZeQIAAA=="
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temperature",
+                    "config_stacking": "HORIZONTAL_BOTTOM",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdateml0)$°",
+                        "paint_color": "#FF8F8FFF",
+                        "position_padding_top": 25.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdatemu0)$°",
+                        "text_size": 30.0,
+                        "paint_color": "#FFFF7C7C",
+                        "position_padding_bottom": 25.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bdarain0)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdarail0)$ - $gv(bdaraiu0)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "internal_title": "Tomorrow",
+                "config_stacking": "HORIZONTAL_CENTER",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(EEE,dp(wg(gv(burlday),json,.data[1].date),auto))$",
+                    "text_size": 30.0,
+                    "text_filter": [
+                      "UP"
+                    ],
+                    "text_rotate_mode": "DEG270"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bdaicon1)=\"sunny\",\"weather-sunny\",if(gv(bdaicon1)=\"mostly_sunny\"|gv(bdaicon1)=\"partly_cloudy\",\"weather-partly-cloudy\",if(gv(bdaicon1)=\"light_shower\"|gv(bdaicon1)=\"shower\",\"weather-partly-rainy\",if(gv(bdaicon1)=\"rainy\"|gv(bdaicon1)=\"rain\",\"weather-pouring\",if(gv(bdaicon1)=\"storm\",\"weather-lightning\",if(gv(bdaicon1)=\"cloudy\",\"weather-cloudy\",if(gv(bdaicon1)=\"clear\",\"weather-sunny-off\",if(gv(bdaicon1)=\"hail\",\"weather-hail\",if(gv(bdaicon1)=\"fog\",\"weather-fog\",if(gv(bdaicon1)=\"snow\",\"weather-snowy\",if(gv(bdaicon1)=\"tornado\",\"weather-tornado\",if(gv(bdaicon1)=\"cyclone\",\"weather-hurricane\",if(gv(bdaicon1)=\"windy\",\"weather-windy\",if(gv(bdaicon1)=\"hazy\",\"weather-hazy\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temperature",
+                    "config_stacking": "HORIZONTAL_BOTTOM",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdateml1)$°",
+                        "paint_color": "#FF8F8FFF",
+                        "position_padding_top": 25.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdatemu1)$°",
+                        "text_size": 30.0,
+                        "paint_color": "#FFFF7C7C",
+                        "position_padding_bottom": 25.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bdarain1)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdarail1)$ - $gv(bdaraiu1)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "internal_title": "Day After",
+                "config_stacking": "HORIZONTAL_CENTER",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(EEE,dp(wg(gv(burlday),json,.data[2].date),auto))$",
+                    "text_size": 30.0,
+                    "text_filter": [
+                      "UP"
+                    ],
+                    "text_rotate_mode": "DEG270"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bdaicon2)=\"sunny\",\"weather-sunny\",if(gv(bdaicon2)=\"mostly_sunny\"|gv(bdaicon2)=\"partly_cloudy\",\"weather-partly-cloudy\",if(gv(bdaicon2)=\"light_shower\"|gv(bdaicon2)=\"shower\",\"weather-partly-rainy\",if(gv(bdaicon2)=\"rainy\"|gv(bdaicon2)=\"rain\",\"weather-pouring\",if(gv(bdaicon2)=\"storm\",\"weather-lightning\",if(gv(bdaicon2)=\"cloudy\",\"weather-cloudy\",if(gv(bdaicon2)=\"clear\",\"weather-sunny-off\",if(gv(bdaicon2)=\"hail\",\"weather-hail\",if(gv(bdaicon2)=\"fog\",\"weather-fog\",if(gv(bdaicon2)=\"snow\",\"weather-snowy\",if(gv(bdaicon2)=\"tornado\",\"weather-tornado\",if(gv(bdaicon2)=\"cyclone\",\"weather-hurricane\",if(gv(bdaicon2)=\"windy\",\"weather-windy\",if(gv(bdaicon2)=\"hazy\",\"weather-hazy\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temperature",
+                    "config_stacking": "HORIZONTAL_BOTTOM",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdateml2)$°",
+                        "paint_color": "#FF8F8FFF",
+                        "position_padding_top": 25.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdatemu2)$°",
+                        "text_size": 30.0,
+                        "paint_color": "#FFFF7C7C",
+                        "position_padding_bottom": 25.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bdarain2)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdarail2)$ - $gv(bdaraiu2)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "internal_title": "Later",
+                "config_stacking": "HORIZONTAL_CENTER",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(EEE,dp(wg(gv(burlday),json,.data[3].date),auto))$",
+                    "text_size": 30.0,
+                    "text_filter": [
+                      "UP"
+                    ],
+                    "text_rotate_mode": "DEG270"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bdaicon3)=\"sunny\",\"weather-sunny\",if(gv(bdaicon3)=\"mostly_sunny\"|gv(bdaicon3)=\"partly_cloudy\",\"weather-partly-cloudy\",if(gv(bdaicon3)=\"light_shower\"|gv(bdaicon3)=\"shower\",\"weather-partly-rainy\",if(gv(bdaicon3)=\"rainy\"|gv(bdaicon3)=\"rain\",\"weather-pouring\",if(gv(bdaicon3)=\"storm\",\"weather-lightning\",if(gv(bdaicon3)=\"cloudy\",\"weather-cloudy\",if(gv(bdaicon3)=\"clear\",\"weather-sunny-off\",if(gv(bdaicon3)=\"hail\",\"weather-hail\",if(gv(bdaicon3)=\"fog\",\"weather-fog\",if(gv(bdaicon3)=\"snow\",\"weather-snowy\",if(gv(bdaicon3)=\"tornado\",\"weather-tornado\",if(gv(bdaicon3)=\"cyclone\",\"weather-hurricane\",if(gv(bdaicon3)=\"windy\",\"weather-windy\",if(gv(bdaicon3)=\"hazy\",\"weather-hazy\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temperature",
+                    "config_stacking": "HORIZONTAL_BOTTOM",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdateml3)$°",
+                        "paint_color": "#FF8F8FFF",
+                        "position_padding_top": 25.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdatemu3)$°",
+                        "text_size": 30.0,
+                        "paint_color": "#FFFF7C7C",
+                        "position_padding_bottom": 25.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bdarain3)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdarail3)$ - $gv(bdaraiu3)$mm"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "internal_type": "StackLayerModule",
+                "internal_title": "Future",
+                "config_stacking": "HORIZONTAL_CENTER",
+                "config_margin": 10.0,
+                "viewgroup_items": [
+                  {
+                    "internal_type": "TextModule",
+                    "text_expression": "$df(EEE,dp(wg(gv(burlday),json,.data[4].date),auto))$",
+                    "text_size": 30.0,
+                    "text_filter": [
+                      "UP"
+                    ],
+                    "text_rotate_mode": "DEG270"
+                  },
+                  {
+                    "internal_type": "FontIconModule",
+                    "internal_toggles": {
+                      "icon_icon": 10
+                    },
+                    "internal_formulas": {
+                      "icon_icon": "$if(gv(bdaicon4)=\"sunny\",\"weather-sunny\",if(gv(bdaicon4)=\"mostly_sunny\"|gv(bdaicon4)=\"partly_cloudy\",\"weather-partly-cloudy\",if(gv(bdaicon4)=\"light_shower\"|gv(bdaicon4)=\"shower\",\"weather-partly-rainy\",if(gv(bdaicon4)=\"rainy\"|gv(bdaicon4)=\"rain\",\"weather-pouring\",if(gv(bdaicon4)=\"storm\",\"weather-lightning\",if(gv(bdaicon4)=\"cloudy\",\"weather-cloudy\",if(gv(bdaicon4)=\"clear\",\"weather-sunny-off\",if(gv(bdaicon4)=\"hail\",\"weather-hail\",if(gv(bdaicon4)=\"fog\",\"weather-fog\",if(gv(bdaicon4)=\"snow\",\"weather-snowy\",if(gv(bdaicon4)=\"tornado\",\"weather-tornado\",if(gv(bdaicon4)=\"cyclone\",\"weather-hurricane\",if(gv(bdaicon4)=\"windy\",\"weather-windy\",if(gv(bdaicon0)=\"hazy\",\"weather-hazy\",\"help\"))))))))))))))$"
+                    },
+                    "icon_set": "iconify://mdi?name=Material%20Design%20Icons"
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Temperature",
+                    "config_stacking": "HORIZONTAL_BOTTOM",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdateml4)$°",
+                        "paint_color": "#FF8F8FFF",
+                        "position_padding_top": 25.0
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdatemu4)$°",
+                        "text_size": 30.0,
+                        "paint_color": "#FFFF7C7C",
+                        "position_padding_bottom": 25.0
+                      }
+                    ]
+                  },
+                  {
+                    "internal_type": "StackLayerModule",
+                    "internal_title": "Precipitation",
+                    "viewgroup_items": [
+                      {
+                        "internal_type": "StackLayerModule",
+                        "internal_title": "Chance",
+                        "config_stacking": "HORIZONTAL_CENTER",
+                        "viewgroup_items": [
+                          {
+                            "internal_type": "FontIconModule",
+                            "icon_set": "iconify://mdi?name=Material%20Design%20Icons",
+                            "icon_icon": "weather-pouring#H4sIAAAAAAAA/7VTTU/rMBC88ytWuXtje/2J2krQK+/67lH4lAJFpSSIX8+sWxAc3uVJJLK12tnxzniT1ct8R2f07Xl7nJ5e1t394fB83vfLsvAivNvf9d5a26O8+1k/P9wsl7u3dWfJkg983Lqvms3qeTjc0+3DNK278XW/v3k6bHfTbt/R9br7U8n5kaOwC1wip8rZkWPvJ+NYCEkZjYIxGEVLNIqiauCasi7Szk7RBk3YimlE8AyIioDYjjVgPgay/+jp2WbKnD+bxm9NBWVIRwGU9MDWEskGTqAWA6r/j7a/Z9Ua/7cOkWKjWhNN3FaOFOAyIM3FI7KJCru6TXCOCHeQWDIVQn4QkhMZ0Yj+7BwnUr+II4I0G7YO3iCHU+DqlK0bDCEVMkRlIGo0s6QZ5ReoK9S25kpf96XUEZSODgORSMJiAiUTRuGgYhL7oH0Toohl5cpVSA3wdWQjalIxpILKnI3HMSHpANlnCLEVPpogcxKKIBRMQI6o5IbOzRoGLkGvvuKLRT7L4Mmf7sUb/971m5X+HpsPzqiS21MDAAA=",
+                            "icon_size": 20.0
+                          },
+                          {
+                            "internal_type": "TextModule",
+                            "text_expression": "$gv(bdarain4)$%",
+                            "position_padding_left": 5.0
+                          }
+                        ]
+                      },
+                      {
+                        "internal_type": "TextModule",
+                        "text_expression": "$gv(bdarail4)$ - $gv(bdaraiu4)$mm"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
